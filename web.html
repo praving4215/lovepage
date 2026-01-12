@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Do you love me babdii?</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .box {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        color: white;
+        font-size: 32px;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    #yes {
+        background: #fff;
+        color: #ff4d6d;
+    }
+
+    #no {
+        background: #fff;
+        color: #4d4dff;
+    }
+
+    #yes:hover {
+        transform: scale(1.05);
+        background: #ffe6eb;
+    }
+
+    #no:hover {
+        transform: scale(1.05);
+        background: #e6e6ff;
+    }
+
+    .surprise {
+        display: none;
+        margin-top: 20px;
+        font-size: 22px;
+        color: #fff;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 4s linear forwards;
+        color: white;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-600px); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Do you love me? 💖</h1>
+    <button id="yes" onclick="showSurprise()">Yes</button>
+    <button id="no">No</button>
+
+    <div id="surprise" class="surprise">
+        Yay! I Love you jaduuuu! 😍❤️
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+
+    // Move "No" button randomly
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    function showSurprise() {
+        document.getElementById("surprise").style.display = "block";
+        createHearts();
+    }
+
+    function createHearts() {
+        for (let i = 0; i < 20; i++) {
+            let heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.bottom = "0px";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+    }
+</script>
+
+</body>
+</html>
